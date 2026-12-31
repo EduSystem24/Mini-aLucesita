@@ -621,7 +621,7 @@
 
                 <div id="letter-sign" class="mt-8 pt-4 text-right opacity-0 transition-opacity duration-1000">
                     <p class="text-rose-900/75 text-sm sm:text-base">Con todo mi amor hoy y siempre,</p>
-                    <p class="font-script text-4xl text-rose-900 mt-1">Eduardo</p>
+                    <p class="font-script text-4xl text-rose-900 mt-1">Eduardito</p>
                 </div>
             </article>
         </section>
@@ -688,10 +688,9 @@
         <!-- Aviso discreto de privacidad y almacenamiento local -->
         <footer class="text-center space-y-2 pt-6 border-t border-white/10">
             <p class="text-xs text-rose-100/55 max-w-xl mx-auto">
-                🔒 Aviso: Tus fotos, notas de voz y frases se guardan de forma privada y local en este navegador (usando IndexedDB y LocalStorage). No se suben a ningún servidor externo.
             </p>
             <p class="text-xs text-amber-200/60">
-                Hecho con amor infinito para Luz Cabrera • Feliz Año Nuevo 2027 ✨
+                Hecho con amor infinito para Lucesita Cabrera • Feliz Año Nuevo 2027 ✨
             </p>
         </footer>
     </div>
@@ -884,13 +883,13 @@
            3. FRASQUITO DE RECUERDOS / FRASES (LocalStorage)
         ========================================================= */
         const defaultQuotes = [
-            { id: 'q1', text: 'Eres suficiente, valiosa y mereces todo lo bonito que este mundo tiene para ofrecer.' },
-            { id: 'q2', text: 'Nunca dudes de la luz tan hermosa que tienes; llegaste en enero y cambiaste mi 2026.' },
-            { id: 'q3', text: 'En los días grises, recuerda que siempre tienes mi mano para sostenerte fuerte.' },
-            { id: 'q4', text: 'Tu sonrisa es mi lugar favorito y el motivo por el que agradezco cada día.' },
-            { id: 'q5', text: 'No importa la distancia ni el tiempo: siempre estás en mi mente y en mi corazón.' },
-            { id: 'q6', text: 'Estoy inmensamente orgulloso de ti, de quien eres y de todo lo que vas a lograr en 2027.' }
-        ];
+            { id: 'q1', text: 'Nunca dejes de Brillar.' },
+            { id: 'q2', text: 'Nunca dudes de que eres la mujer mas linda y mi oracion contestada' },
+            { id: 'q3', text: 'Recuerda que eres una mujer fuerte, valiente y que estoy orgulloso de ti.' },
+            { id: 'q4', text: 'Recuerda que tu brillo es la felicidad de cada uno de nosotros.' },
+            { id: 'q5', text: 'No importa la distancia, yo te amo cada dia, te extraño todos los dias y te espero toda la vida.' },
+            { id: 'q6', text: 'Recuerda que DIOS te ama y el tiene un proposito para ti en este dia'}
+        ]
 
         function getQuotes() {
             try {
@@ -1034,13 +1033,18 @@
         ========================================================= */
         const letterText = `Mi querida Lucesita,
 
-Hoy que despedimos este 2026 y abrimos las puertas al 2027, quiero que sepas que tú fuiste el regalo más hermoso de todo mi año. Quién diría que aquel enero en el que nos conocimos como amigos terminaría convirtiéndose en el inicio de la historia que más feliz me hace.
-
-Desde que empezamos a salir en julio, cada mensaje, cada risa y cada abrazo contigo se volvieron mi lugar seguro. Ver tu sonrisa iluminarlo todo —y celebrar juntos tu cumpleaños en septiembre— me confirmó lo afortunado que soy de tenerte en mi vida.
-
-Para este 2027 te prometo seguir eligiéndote cada día, cuidarte, escucharte, celebrar tus logros y abrazarte fuerte en los días difíciles. Que este nuevo año nos encuentre más unidos, cumpliendo sueños y llenando esta galería de nuevos recuerdos.
-
-Gracias por existir, Luz Cabrera. Te amo muchísimo.`;
+Hoy que despedimos este 2026 y abrimos las puertas al 2027, quiero que sepas que tú fuiste el regalo más hermoso de todo mi año. Quién diría que aquel juego del Uno, nos conoceríamos y que una historia se empezaria
+a escribir estoy contento de haber tenido la bendición tan linda de conocerte de conocer una mujer extraordinaria, maravillosa con una forma de ser
+con un brillo que ilumina toda mi felicidad, con mimos y cariños que me hacen sonreir y ser feliz, con una fuerza ante cada proceso que admiro mucho
+con un Amor a DIOS que tanto veo en ti y admiro como dia a dia creces con el, la verdad que no me arrepiento de cada momennto de cada lugar compartido con vos
+y de poder crecer en el Señor contigo, la verdad que me tratas y me mimas como un príncipe y eso me enamora mas y mas de ti, quiero decirte que aparte de maravillosa,
+eres una mujer muy linda, hermosaa, y sobretodo donde me encanta cada parte de ti, y me encanta y siento que eres un lugar seguro para mi con tus beshitos abrazos y cada cariño,
+que cuando mas lo necesito lo haces y eso me hace maripositas en la panza jajaja, estoy completamente enamorado de ti, aunque las cosas hoy sean distintas en distancia y sin poder vernos,
+pero ojala.algun dia todo esto termine y podamos expresar en cariño todo lo que expresamos en pantalla quiero decirte,
+que te espero, y que contigo estoy seguro seremos felices y estaremos juntitos por siempre y porque se
+que el Señor nos a unido por un proposito y yo contigo te espero, porque se que el amor todo lo sufre, todo lo puede, todo lo cree y todo lo soporta
+Te amo hoy y siempre❤️‍🩹
+Con cariño tu príncipe azul`;
 
         let typeIdx = 0;
         let typeTimer = null;
@@ -1245,8 +1249,7 @@ Gracias por existir, Luz Cabrera. Te amo muchísimo.`;
             if (audios.length === 0) {
                 list.innerHTML = `
                     <div class="md:col-span-2 glass rounded-2xl p-6 text-center text-rose-100/70 text-sm">
-                        Aún no hay notas de voz guardadas. Graba un mensajito con el micrófono o sube un audio para que Lucesita lo escuche cuando te extrañe 💛
-                    </div>
+        
                 `;
                 return;
             }
@@ -1278,11 +1281,11 @@ Gracias por existir, Luz Cabrera. Te amo muchísimo.`;
            7. BOTÓN "TE EXTRAÑO" + LLUVIA DE CORAZONES
         ========================================================= */
         const sweetMessages = [
-            'Yo también te extraño, cierra los ojos que te mando un abrazo gigante y un beso en la frente.',
-            'Siempre estás conmigo, Lucesita. En cada canción, en cada estrella y en cada latido.',
-            'Cuenta hasta tres y respira hondo… ese calorcito en el corazón es mi abrazo llegando hasta ti.',
-            'Gracias por existir y por ser mi persona favorita en todo este 2026 y en el 2027 que comienza.',
-            'No importa dónde estemos, mi amor por ti siempre te encuentra. Te amo muchísimo.'
+            'Yo también te extraño, cierra los ojos que te mando un infinitos abrazos y beshitoos como a ti te gustan.',
+            'Siempre estás conmigo, Lucesita. En cada canción, en cada estrella y en mi corazoncito.',
+            'Yo te espero toda la vida, y te extraño, cuando nos casamos?',
+            'Recuerda siempre amor que: No existe un mal dia si el día se termina junto a ti',
+            'Te amo te amo te amo te amo te amo y jamas me cansare de amarte y extrañarte.'
         ];
 
         function launchHeartRain(amount = 38) {
