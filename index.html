@@ -627,7 +627,7 @@
         </section>
 
         <!-- =========================================================
-             5. GALERÍA DE "NUESTRAS FOTOS" (IndexedDB)
+             5. GALERÍA DE "NUESTRAS FOTOS" (GitHub + IndexedDB)
         ========================================================= -->
         <section id="sec-fotos" class="mb-16 scroll-mt-24">
             <div class="text-center mb-8">
@@ -635,7 +635,7 @@
                 <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Nuestras Fotos</h2>
             </div>
 
-            <!-- Formulario para subir foto -->
+            <!-- Formulario para subir foto adicional -->
             <div class="glass rounded-3xl p-5 sm:p-6 mb-8 max-w-3xl mx-auto">
                 <form id="upload-photo-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
                     <label class="sm:col-span-4 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-amber-200/45 text-center text-sm text-amber-100 cursor-pointer transition truncate">
@@ -889,7 +889,7 @@
             { id: 'q4', text: 'Recuerda que tu brillo es la felicidad de cada uno de nosotros.' },
             { id: 'q5', text: 'No importa la distancia, yo te amo cada dia, te extraño todos los dias y te espero toda la vida.' },
             { id: 'q6', text: 'Recuerda que DIOS te ama y el tiene un proposito para ti en este dia'}
-        ]
+        ];
 
         function getQuotes() {
             try {
@@ -1096,8 +1096,36 @@ Con cariño tu príncipe azul`;
         });
 
         /* =========================================================
-           5. GALERÍA DE "NUESTRAS FOTOS" (IndexedDB)
+           5. GALERÍA DE "NUESTRAS FOTOS" (GitHub + IndexedDB)
         ========================================================= */
+        const staticPhotos = [
+            {
+                src: '113332.webp',
+                caption: 'Mi lugar favorito siempre es a tu lado 💖',
+                date: '2026'
+            },
+            {
+                src: '113334.webp',
+                caption: 'Esos momentos simples que se vuelven inolvidables ✨',
+                date: '2026'
+            },
+            {
+                src: '113333.webp',
+                caption: 'Tu sonrisa ilumina todos mis días 💛',
+                date: '2026'
+            },
+            {
+                src: '113330.jpg',
+                caption: 'Celebrando tus 15 años y tu luz hermosa 🎂',
+                date: '16 de Septiembre'
+            },
+            {
+                src: '103400.jpg',
+                caption: 'Siempre juntos, hoy y siempre ❤️',
+                date: '2026'
+            }
+        ];
+
         const photoFileInput = document.getElementById('photo-file-input');
         photoFileInput.addEventListener('change', () => {
             const label = document.getElementById('photo-file-label');
@@ -1134,36 +1162,13 @@ Con cariño tu príncipe azul`;
             const photos = await dbGetAll('photos');
             grid.innerHTML = '';
 
-            if (photos.length === 0) {
-                const placeholders = [
-                    { title: 'Enero 2026', desc: 'El mes en que nos conocimos y comenzó nuestra historia.', icon: '🌙' },
-                    { title: 'Julio 2026', desc: 'Cuando empezamos a salir y todo se volvió más bonito.', icon: '💖' },
-                    { title: '16 de Septiembre', desc: 'Celebrando tu cumpleaños y tu luz hermosa.', icon: '🎂' }
-                ];
-                placeholders.forEach(p => {
-                    const el = document.createElement('div');
-                    el.className = 'glass rounded-2xl overflow-hidden flex flex-col';
-                    el.innerHTML = `
-                        <div class="h-44 bg-gradient-to-br from-rose-400/20 via-purple-500/20 to-amber-300/20 flex flex-col items-center justify-center p-4 text-center">
-                            <span class="text-4xl mb-2">${p.icon}</span>
-                            <span class="text-xs uppercase tracking-widest text-amber-200/80">Espacio para tu foto</span>
-                        </div>
-                        <div class="p-4">
-                            <p class="font-serif-title text-lg text-amber-100">${p.title}</p>
-                            <p class="text-xs sm:text-sm text-rose-100/75 mt-1">${p.desc}</p>
-                        </div>
-                    `;
-                    grid.appendChild(el);
-                });
-                return;
-            }
-
+            // Mostrar primero las fotos subidas por el usuario en el navegador (si hay)
             photos.sort((a, b) => b.createdAt - a.createdAt).forEach(photo => {
                 const card = document.createElement('div');
                 card.className = 'glass rounded-2xl overflow-hidden flex flex-col group';
                 card.innerHTML = `
-                    <div class="relative h-56 overflow-hidden bg-black/30">
-                        <img src="${photo.dataUrl}" alt="${photo.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="relative h-64 overflow-hidden bg-black/30">
+                        <img src="${photo.dataUrl}" alt="${photo.caption}" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
                         <button type="button" class="del-photo absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/55 hover:bg-rose-600 text-white text-xs flex items-center justify-center backdrop-blur-sm transition cursor-pointer" title="Eliminar foto">✕</button>
                     </div>
                     <div class="p-4 flex-1 flex flex-col justify-between gap-2">
@@ -1176,6 +1181,22 @@ Con cariño tu príncipe azul`;
                     await renderPhotos();
                     showToast('Foto eliminada');
                 });
+                grid.appendChild(card);
+            });
+
+            // Mostrar siempre las fotos fijas agregadas desde GitHub
+            staticPhotos.forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'glass rounded-2xl overflow-hidden flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden bg-black/30">
+                        <img src="${photo.src}" alt="${photo.caption}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                        <p class="text-sm text-rose-50 leading-snug">${photo.caption}</p>
+                        <p class="text-[11px] uppercase tracking-wider text-amber-200/75">${photo.date}</p>
+                    </div>
+                `;
                 grid.appendChild(card);
             });
         }
@@ -1249,7 +1270,8 @@ Con cariño tu príncipe azul`;
             if (audios.length === 0) {
                 list.innerHTML = `
                     <div class="md:col-span-2 glass rounded-2xl p-6 text-center text-rose-100/70 text-sm">
-        
+                        Aún no hay audios guardados. ¡Graba o sube tu primera nota de voz para Lucesita!
+                    </div>
                 `;
                 return;
             }
