@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Lucesita ✨ | Feliz Año Nuevo 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Great Vibes, Playfair Display & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           VARIABLES Y ESTILOS BASE
+        ========================================================= */
+        :root {
+            --bg-midnight: #0c0e24;
+            --bg-violet: #241236;
+            --bg-rosegold: #4a1c36;
+            --gold: #f6d38b;
+            --gold-bright: #ffe8ad;
+            --rose: #f4a4b8;
+            --paper: #fffaf3;
+            --ink: #381e2c;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at 20% 0%, #3d1838 0%, #1d1130 42%, #0a0c1f 100%);
+            background-attachment: fixed;
+            color: #fdf3f6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Canvas del cielo nocturno */
+        #sky-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Contenedor principal sobre el canvas */
+        .app-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Efecto cristal esmerilado (Glassmorphism) */
+        .glass {
+            background: rgba(255, 240, 248, 0.065);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(246, 211, 139, 0.22);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-strong {
+            background: rgba(20, 14, 38, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(246, 211, 139, 0.32);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Texto dorado degradado */
+        .text-gold-gradient {
+            background: linear-gradient(120deg, #ffe9b3 0%, #f5b6c5 48%, #f6d38b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Estilos del sobre sellado */
+        .envelope-wrapper {
+            perspective: 1100px;
+            cursor: pointer;
+            transition: transform 0.35s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: translateY(-5px) scale(1.015);
+        }
+
+        .envelope {
+            position: relative;
+            width: 300px;
+            height: 195px;
+            background: linear-gradient(145deg, #4b1d36, #2e1124);
+            border-radius: 14px;
+            border: 1px solid rgba(246, 211, 139, 0.38);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6), 0 0 35px rgba(246, 211, 139, 0.14);
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 370px;
+                height: 235px;
+            }
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 110px solid #5e2444;
+            transform-origin: top;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 4;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+        }
+
+        @media (min-width: 640px) {
+            .envelope-flap {
+                border-left-width: 185px;
+                border-right-width: 185px;
+                border-top-width: 132px;
+            }
+        }
+
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #381529 0%, #4d1f3a 100%);
+            clip-path: polygon(0 100%, 0 34%, 50% 62%, 100% 34%, 100% 100%);
+            border-radius: 0 0 14px 14px;
+            z-index: 3;
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 47%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff0c2, #dfa84f 68%, #9b6a1d 100%);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.65);
+            animation: sealPulse 2.4s infinite ease-in-out;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes sealPulse {
+            0%, 100% { box-shadow: 0 8px 20px rgba(0,0,0,0.55), 0 0 0 0 rgba(246, 211, 139, 0.45); }
+            50% { box-shadow: 0 8px 24px rgba(0,0,0,0.6), 0 0 0 14px rgba(246, 211, 139, 0); }
+        }
+
+        .envelope-preview-sheet {
+            position: absolute;
+            bottom: 10px;
+            left: 8%;
+            width: 84%;
+            height: 82%;
+            background: var(--paper);
+            border-radius: 8px;
+            z-index: 2;
+            transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+        }
+
+        .envelope-wrapper.opened .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .envelope-wrapper.opened .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.4);
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.opened .envelope-preview-sheet {
+            transform: translateY(-60%);
+        }
+
+        /* Papel de la carta */
+        .letter-paper {
+            background: linear-gradient(180deg, #fffdf9 0%, #fbf2e6 100%);
+            color: var(--ink);
+            border: 1px solid rgba(212, 160, 74, 0.4);
+            box-shadow: 0 25px 65px rgba(0, 0, 0, 0.5), inset 0 0 45px rgba(212, 160, 74, 0.1);
+        }
+
+        .typewriter-cursor::after {
+            content: '|';
+            display: inline-block;
+            color: #b56584;
+            animation: blink 0.8s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Botón flotante "Te extraño" */
+        .miss-you-btn {
+            background: linear-gradient(135deg, #f6d38b 0%, #f08da8 55%, #e56b92 100%);
+            box-shadow: 0 10px 30px rgba(240, 141, 168, 0.45), 0 0 20px rgba(246, 211, 139, 0.35);
+            animation: floatBtn 3.2s ease-in-out infinite;
+        }
+
+        @keyframes floatBtn {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Partículas de lluvia de corazones y estrellas */
+        .falling-heart {
+            position: fixed;
+            top: -40px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: heartFall linear forwards;
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(112vh) translateX(var(--sway)) rotate(360deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+
+        /* Punto rojo pulsante para grabación */
+        .rec-dot {
+            animation: recPulse 1s infinite ease-in-out;
+        }
+
+        @keyframes recPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        /* Ocultar scrollbar en pestañas móviles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* =========================================================
+           ESTILOS DEL FRASQUITO DE RECUERDOS / FRASES
+        ========================================================= */
+        .jar-wrapper {
+            position: relative;
+            width: 210px;
+            height: 250px;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            user-select: none;
+        }
+
+        .jar-wrapper:hover {
+            transform: scale(1.03);
+        }
+
+        .jar-wrapper.shaking {
+            animation: jarShake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes jarShake {
+            10%, 90% { transform: rotate(-4deg) translateX(-2px); }
+            20%, 80% { transform: rotate(5deg) translateX(3px); }
+            30%, 50%, 70% { transform: rotate(-6deg) translateX(-4px); }
+            40%, 60% { transform: rotate(6deg) translateX(4px); }
+            100% { transform: rotate(0deg) translateX(0); }
+        }
+
+        .jar-lid {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 112px;
+            height: 26px;
+            background: linear-gradient(135deg, #c69156 0%, #8f5f30 55%, #b88148 100%);
+            border-radius: 7px 7px 5px 5px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 240, 200, 0.35);
+            z-index: 4;
+        }
+
+        .jar-neck {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 98px;
+            height: 20px;
+            background: rgba(255, 248, 252, 0.14);
+            border: 1.5px solid rgba(255, 232, 185, 0.45);
+            border-bottom: none;
+            z-index: 2;
+        }
+
+        .jar-body {
+            position: absolute;
+            top: 48px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 184px;
+            height: 192px;
+            background: linear-gradient(160deg, rgba(255, 245, 250, 0.16) 0%, rgba(255, 224, 178, 0.06) 55%, rgba(244, 164, 184, 0.13) 100%);
+            border: 2px solid rgba(255, 232, 185, 0.48);
+            border-radius: 34px 34px 44px 44px;
+            box-shadow: inset 0 0 28px rgba(255, 235, 190, 0.14), 0 18px 36px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .jar-glare {
+            position: absolute;
+            top: 14px;
+            left: 16px;
+            width: 14px;
+            height: 120px;
+            border-radius: 999px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.04));
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .jar-ribbon {
+            position: absolute;
+            top: 38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 108px;
+            height: 12px;
+            background: linear-gradient(90deg, #e583a2, #f6d38b, #e583a2);
+            border-radius: 999px;
+            z-index: 5;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .jar-tag {
+            position: absolute;
+            top: 52px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            background: #fff7e8;
+            color: #5c2a3e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 6px;
+            border: 1px solid rgba(180, 120, 50, 0.45);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 6;
+            pointer-events: none;
+        }
+
+        .paper-slip {
+            position: absolute;
+            width: 28px;
+            height: 15px;
+            border-radius: 3px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+            animation: slipFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes slipFloat {
+            0% { transform: translateY(0px) rotate(var(--rot)); }
+            100% { transform: translateY(-4px) rotate(calc(var(--rot) + 6deg)); }
+        }
+
+        /* Nota escrita a mano que sale del frasquito */
+        .drawn-note-card {
+            background: linear-gradient(170deg, #fffdf7 0%, #fcefd9 100%);
+            color: #3a1f2d;
+            border: 1.5px solid rgba(212, 160, 74, 0.48);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), inset 0 0 30px rgba(212, 160, 74, 0.12);
+            animation: notePopIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes notePopIn {
+            0% { opacity: 0; transform: translateY(36px) scale(0.75) rotate(-5deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-rose-950">
+
+    <!-- 1. FONDO ANIMADO DE ESTRELLAS Y LUCIÉRNAGAS DORADAS -->
+    <canvas id="sky-canvas"></canvas>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast-container" class="fixed top-4 right-4 z-[10000] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-2"></div>
+
+    <!-- CAPA PRINCIPAL -->
+    <div class="app-layer max-w-5xl mx-auto px-4 pt-6 pb-28 sm:pt-10 sm:pb-32">
+
+        <!-- =========================================================
+             2. ENCABEZADO + BANNER AÑO NUEVO 2027 + CONTADOR
+        ========================================================= -->
+        <header class="text-center space-y-5 mb-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs sm:text-sm tracking-[0.2em] uppercase text-amber-200">
+                <span>✨</span>
+                <span id="newyear-banner-text">Rumbo al Año Nuevo 2027</span>
+                <span>✨</span>
+            </div>
+
+            <div class="space-y-2">
+                <p class="text-rose-200/80 text-sm sm:text-base tracking-wide">
+                    De Eduardo, con todo mi amor para
+                </p>
+                <h1 class="font-script text-6xl sm:text-7xl md:text-8xl text-gold-gradient drop-shadow-sm leading-tight">
+                    Lucesita
+                </h1>
+                <p class="text-rose-100/75 text-sm sm:text-base max-w-xl mx-auto">
+                    Luz Cabrera, gracias por iluminar mi 2026 desde aquel enero en que nos conocimos. Aquí guardo nuestra historia, tus fotos, mis palabras y mi voz para ti.
+                </p>
+            </div>
+
+            <!-- Contador en tiempo real -->
+            <div class="max-w-xl mx-auto pt-2">
+                <div class="glass rounded-2xl p-4 sm:p-5">
+                    <p class="text-xs uppercase tracking-[0.22em] text-amber-200/85 mb-3">
+                        Nuestro tiempo juntos (desde Julio 2026)
+                    </p>
+                    <div class="grid grid-cols-4 gap-2">
+                        <div class="bg-white/5 rounded-xl py-2.5 px-1 border border-amber-200/15">
+                            <div id="rel-days" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-200">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase text-rose-100/70">Días</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl py-2.5 px-1 border border-amber-200/15">
+                            <div id="rel-hours" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-200">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase text-rose-100/70">Hrs</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl py-2.5 px-1 border border-amber-200/15">
+                            <div id="rel-minutes" class="font-serif-title text-2xl sm:text-3xl font-bold text-amber-200">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase text-rose-100/70">Min</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl py-2.5 px-1 border border-amber-200/15">
+                            <div id="rel-seconds" class="font-serif-title text-2xl sm:text-3xl font-bold text-rose-300">00</div>
+                            <div class="text-[10px] sm:text-xs uppercase text-rose-100/70">Seg</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             NAVEGACIÓN DE SECCIONES
+        ========================================================= -->
+        <nav class="sticky top-3 z-40 mb-8 flex justify-center">
+            <div class="glass-strong rounded-full p-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
+                <a href="#sec-palabras" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/10 transition whitespace-nowrap">✨ Palabras</a>
+                <a href="#sec-carta" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/10 transition whitespace-nowrap">💌 Carta</a>
+                <a href="#sec-fotos" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/10 transition whitespace-nowrap">📸 Fotos</a>
+                <a href="#sec-audios" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium text-amber-100 hover:bg-white/10 transition whitespace-nowrap">🎙️ Audios</a>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             3. FRASQUITO DE RECUERDOS / PALABRAS QUE JAMÁS DEBES OLVIDAR
+        ========================================================= -->
+        <section id="sec-palabras" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-8">
+                <p class="text-amber-200/80 uppercase tracking-[0.22em] text-xs mb-1">Guárdalas en tu corazón</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Palabras que jamás debes olvidar</h2>
+                <p class="text-rose-100/75 text-sm mt-2">Toca el frasquito para sacar un papelito cuando necesites recordar cuánto te amo ✨</p>
+            </div>
+
+            <div class="glass-strong rounded-3xl p-6 sm:p-8 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <!-- Columna izquierda: Frasquito de cristal interactivo -->
+                    <div class="text-center space-y-5">
+                        <div id="jar-trigger" class="jar-wrapper" role="button" tabindex="0" aria-label="Agitar frasquito y sacar un papelito">
+                            <div class="jar-lid"></div>
+                            <div class="jar-neck"></div>
+                            <div class="jar-ribbon"></div>
+                            <div class="jar-tag">Para Lucesita</div>
+                            <div id="jar-body" class="jar-body">
+                                <div class="jar-glare"></div>
+                                <!-- Los papelitos doblados se generan dinámicamente con JS -->
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <p class="text-xs sm:text-sm text-amber-200/90">
+                                Papelitos dentro del frasco: <span id="jar-count" class="font-bold text-base">0</span>
+                            </p>
+                            <button id="draw-note-btn" type="button" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 via-rose-300 to-amber-200 text-rose-950 font-bold text-sm sm:text-base shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+                                ✨ Sacar un papelito
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: Nota escrita a mano desplegada -->
+                    <div class="flex flex-col items-center justify-center min-h-[210px]">
+                        <div id="drawn-note-placeholder" class="glass rounded-2xl p-6 text-center text-rose-100/70 text-sm w-full">
+                            <div class="text-3xl mb-2">🫙💛</div>
+                            Toca el frasquito o el botón <strong>"Sacar un papelito"</strong> para leer una nota especial hecha para ti.
+                        </div>
+
+                        <div id="drawn-note-card" class="hidden drawn-note-card rounded-2xl p-6 sm:p-7 w-full relative">
+                            <div class="absolute top-3 right-4 text-amber-600/40 text-lg select-none">✦</div>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-rose-900/60 mb-3">Nota del frasquito</p>
+                            <p id="drawn-note-text" class="font-serif-title italic text-lg sm:text-xl leading-relaxed text-[#381e2c]"></p>
+                            <div class="mt-5 pt-3 border-t border-amber-800/15 flex items-center justify-between text-xs text-rose-900/70">
+                                <span class="font-script text-2xl text-rose-900">Con amor, Eduardo</span>
+                                <span id="drawn-note-badge" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-900 font-semibold">Recuerdo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario para agregar nuevas frases al frasquito -->
+                <div class="mt-8 pt-6 border-t border-white/10 space-y-4">
+                    <form id="add-quote-form" class="flex flex-col sm:flex-row gap-3">
+                        <input id="new-quote-input" type="text" maxlength="180" placeholder="Escribe una nueva frase para guardar en el frasquito..." class="flex-1 px-4 py-2.5 rounded-xl bg-black/25 border border-amber-200/25 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200" required>
+                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-rose-300 text-rose-950 font-semibold text-sm hover:scale-[1.02] active:scale-95 transition cursor-pointer shrink-0">
+                            Guardar en el frasquito
+                        </button>
+                    </form>
+
+                    <!-- Historial / Lista desplegable de todas las frases -->
+                    <div class="text-center">
+                        <button id="toggle-quotes-list" type="button" class="text-xs sm:text-sm text-amber-200/85 hover:text-amber-100 underline underline-offset-4 transition cursor-pointer">
+                            Ver todas las frases guardadas
+                        </button>
+                    </div>
+
+                    <div id="quotes-list-drawer" class="hidden space-y-2 pt-2 max-h-64 overflow-y-auto pr-1">
+                        <!-- Lista generada dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. CARTA INTERACTIVA DE AÑO NUEVO 2027
+        ========================================================= -->
+        <section id="sec-carta" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-6">
+                <p class="text-amber-200/80 uppercase tracking-[0.22em] text-xs mb-1">Para leer con el corazón</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Tu Carta de Año Nuevo 2027</h2>
+            </div>
+
+            <!-- Sobre cerrado -->
+            <div id="envelope-stage" class="py-6 text-center">
+                <div id="envelope-trigger" class="envelope-wrapper" role="button" tabindex="0" aria-label="Abrir carta para Lucesita">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-preview-sheet">
+                            <span class="font-script text-3xl text-rose-900">Para Lucesita ✨</span>
+                        </div>
+                        <div class="envelope-pocket"></div>
+                        <div class="wax-seal">
+                            <svg class="w-7 h-7 text-rose-950" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <p id="envelope-hint" class="mt-7 text-rose-100/80 text-sm animate-pulse">
+                    Toca el sello dorado para abrir tu carta 💛
+                </p>
+            </div>
+
+            <!-- Carta desplegada -->
+            <article id="letter-card" class="hidden letter-paper rounded-3xl p-6 sm:p-10 md:p-12 relative overflow-hidden max-w-3xl mx-auto">
+                <div class="absolute top-3 left-5 text-amber-600/30 text-2xl select-none">✦</div>
+                <div class="absolute top-3 right-5 text-amber-600/30 text-2xl select-none">✦</div>
+                <div class="absolute bottom-3 left-5 text-amber-600/30 text-2xl select-none">✦</div>
+                <div class="absolute bottom-3 right-5 text-amber-600/30 text-2xl select-none">✦</div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-800/15 pb-4 mb-6">
+                    <span class="font-serif-title italic text-rose-900/75 text-sm sm:text-base">
+                        Diciembre 2026 • Recibiendo el 2027
+                    </span>
+                    <button id="skip-letter-btn" class="px-4 py-1.5 rounded-full bg-rose-900/10 hover:bg-rose-900/20 text-rose-900 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        Mostrar carta completa
+                    </button>
+                </div>
+
+                <div id="letter-body" class="text-base sm:text-lg leading-relaxed whitespace-pre-line min-h-[250px] typewriter-cursor text-[#381e2c]"></div>
+
+                <div id="letter-sign" class="mt-8 pt-4 text-right opacity-0 transition-opacity duration-1000">
+                    <p class="text-rose-900/75 text-sm sm:text-base">Con todo mi amor hoy y siempre,</p>
+                    <p class="font-script text-4xl text-rose-900 mt-1">Eduardo</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- =========================================================
+             5. GALERÍA DE "NUESTRAS FOTOS" (IndexedDB)
+        ========================================================= -->
+        <section id="sec-fotos" class="mb-16 scroll-mt-24">
+            <div class="text-center mb-8">
+                <p class="text-amber-200/80 uppercase tracking-[0.22em] text-xs mb-1">Nuestros momentos favoritos</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Nuestras Fotos</h2>
+            </div>
+
+            <!-- Formulario para subir foto -->
+            <div class="glass rounded-3xl p-5 sm:p-6 mb-8 max-w-3xl mx-auto">
+                <form id="upload-photo-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <label class="sm:col-span-4 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-amber-200/45 text-center text-sm text-amber-100 cursor-pointer transition truncate">
+                        <span id="photo-file-label">📷 Elegir foto</span>
+                        <input id="photo-file-input" type="file" accept="image/*" class="hidden" required>
+                    </label>
+                    <input id="photo-caption-input" type="text" placeholder="Descripción o recuerdo..." class="sm:col-span-5 px-4 py-3 rounded-xl bg-black/25 border border-amber-200/20 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200">
+                    <input id="photo-date-input" type="date" class="sm:col-span-3 px-3 py-3 rounded-xl bg-black/25 border border-amber-200/20 text-sm text-rose-100 focus:outline-none focus:border-amber-200">
+                    <button type="submit" class="sm:col-span-12 mt-1 py-3 rounded-xl bg-gradient-to-r from-amber-300 via-rose-300 to-amber-200 text-rose-950 font-semibold text-sm hover:scale-[1.01] active:scale-95 transition cursor-pointer">
+                        Guardar foto en nuestra galería ✨
+                    </button>
+                </form>
+            </div>
+
+            <!-- Grid de galería -->
+            <div id="photos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </section>
+
+        <!-- =========================================================
+             6. SECCIÓN "AUDIOS PARA TI" (MediaRecorder + IndexedDB)
+        ========================================================= -->
+        <section id="sec-audios" class="mb-12 scroll-mt-24">
+            <div class="text-center mb-8">
+                <p class="text-amber-200/80 uppercase tracking-[0.22em] text-xs mb-1">Mi voz cerca de ti</p>
+                <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Audios para ti</h2>
+            </div>
+
+            <!-- Panel de grabación o subida -->
+            <div class="glass rounded-3xl p-5 sm:p-6 mb-8 max-w-3xl mx-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="audio-title-input" type="text" placeholder="Título (ej: Para cuando me extrañes)" class="px-4 py-2.5 rounded-xl bg-black/25 border border-amber-200/25 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200">
+                    <div class="flex gap-2">
+                        <button id="record-btn" type="button" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-semibold text-sm transition cursor-pointer">
+                            <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                            <span id="record-btn-text">Grabar nota de voz</span>
+                        </button>
+                        <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-200/25 text-sm text-amber-100 cursor-pointer transition flex items-center justify-center" title="Subir archivo de audio">
+                            ⬆️ Audio
+                            <input id="audio-file-input" type="file" accept="audio/*" class="hidden">
+                        </label>
+                    </div>
+                </div>
+                <p id="record-status" class="text-xs text-rose-200/75 text-center hidden"></p>
+            </div>
+
+            <!-- Lista de audios guardados -->
+            <div id="audios-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- Aviso discreto de privacidad y almacenamiento local -->
+        <footer class="text-center space-y-2 pt-6 border-t border-white/10">
+            <p class="text-xs text-rose-100/55 max-w-xl mx-auto">
+                🔒 Aviso: Tus fotos, notas de voz y frases se guardan de forma privada y local en este navegador (usando IndexedDB y LocalStorage). No se suben a ningún servidor externo.
+            </p>
+            <p class="text-xs text-amber-200/60">
+                Hecho con amor infinito para Luz Cabrera • Feliz Año Nuevo 2027 ✨
+            </p>
+        </footer>
+    </div>
+
+    <!-- =========================================================
+         7. BOTÓN FLOTANTE "TE EXTRAÑO"
+    ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2">
+        <div id="miss-counter-pill" class="px-3 py-1 rounded-full glass-strong text-[11px] text-amber-200 shadow-lg">
+            Abrazos enviados: <span id="miss-count" class="font-bold">0</span>
+        </div>
+        <button id="miss-you-btn" class="miss-you-btn px-5 py-3.5 rounded-full text-rose-950 font-bold text-sm sm:text-base flex items-center gap-2 cursor-pointer active:scale-95 transition">
+            <span>💖</span>
+            <span>Te extraño</span>
+        </button>
+    </div>
+
+    <!-- MODAL DULCE PARA "TE EXTRAÑO" -->
+    <div id="miss-modal" class="fixed inset-0 z-[9990] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="glass-strong rounded-3xl p-7 sm:p-8 max-w-md w-full text-center space-y-4 border border-amber-200/45 shadow-2xl">
+            <div class="text-5xl animate-bounce">🫂✨</div>
+            <h3 class="font-script text-4xl text-gold-gradient">Estoy contigo, Lucesita</h3>
+            <p id="miss-message" class="text-rose-100 text-base sm:text-lg leading-relaxed"></p>
+            <button id="close-miss-modal" class="mt-2 px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-300 text-rose-950 font-semibold text-sm hover:scale-105 transition cursor-pointer">
+                Recibir abrazo 💛
+            </button>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           UTILIDADES: TOAST (Reemplazo seguro de alert)
+        ========================================================= */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-950/90 border-rose-400/60 text-rose-100'
+                : 'bg-[#1c112d]/95 border-amber-300/50 text-amber-100';
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-xl text-xs sm:text-sm transition-all duration-300 translate-x-4 opacity-0 ${colors}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.remove('translate-x-4', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-4');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        /* =========================================================
+           BASE DE DATOS LOCAL (IndexedDB)
+        ========================================================= */
+        const DB_NAME = 'LucesitaAppDB';
+        const DB_VERSION = 1;
+        let dbInstance = null;
+
+        function openDB() {
+            if (dbInstance) return Promise.resolve(dbInstance);
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('photos')) {
+                        db.createObjectStore('photos', { keyPath: 'id', autoIncrement: true });
+                    }
+                    if (!db.objectStoreNames.contains('audios')) {
+                        db.createObjectStore('audios', { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+                request.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve(dbInstance);
+                };
+                request.onerror = (e) => reject(e.target.error);
+            });
+        }
+
+        async function dbPut(storeName, value) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const req = store.put(value);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbGetAll(storeName) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const req = tx.objectStore(storeName).getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function dbDelete(storeName, key) {
+            const db = await openDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const req = tx.objectStore(storeName).delete(key);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        /* =========================================================
+           1. CIELO NOCTURNO: ESTRELLAS TITILANTES + LUCIÉRNAGAS
+        ========================================================= */
+        const skyCanvas = document.getElementById('sky-canvas');
+        const skyCtx = skyCanvas.getContext('2d');
+        let stars = [];
+        let fireflies = [];
+
+        function resizeSky() {
+            skyCanvas.width = window.innerWidth;
+            skyCanvas.height = window.innerHeight;
+            stars = Array.from({ length: Math.min(150, Math.floor((skyCanvas.width * skyCanvas.height) / 8000)) }, () => ({
+                x: Math.random() * skyCanvas.width,
+                y: Math.random() * skyCanvas.height,
+                r: Math.random() * 1.6 + 0.3,
+                phase: Math.random() * Math.PI * 2,
+                speed: Math.random() * 0.02 + 0.008
+            }));
+            fireflies = Array.from({ length: 24 }, () => ({
+                x: Math.random() * skyCanvas.width,
+                y: Math.random() * skyCanvas.height,
+                r: Math.random() * 2.6 + 1.5,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: -Math.random() * 0.28 - 0.08,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function animateSky() {
+            skyCtx.clearRect(0, 0, skyCanvas.width, skyCanvas.height);
+
+            // Estrellas
+            for (const s of stars) {
+                s.phase += s.speed;
+                const alpha = 0.25 + (Math.sin(s.phase) + 1) * 0.36;
+                skyCtx.beginPath();
+                skyCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                skyCtx.fillStyle = `rgba(255, 240, 220, ${alpha})`;
+                skyCtx.fill();
+            }
+
+            // Luciérnagas doradas
+            for (const f of fireflies) {
+                f.x += f.vx;
+                f.y += f.vy;
+                f.phase += 0.03;
+                if (f.y < -15) { f.y = skyCanvas.height + 15; f.x = Math.random() * skyCanvas.width; }
+                if (f.x < -15) f.x = skyCanvas.width + 15;
+                if (f.x > skyCanvas.width + 15) f.x = -15;
+
+                const glowAlpha = 0.25 + (Math.sin(f.phase) + 1) * 0.32;
+                const grad = skyCtx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 5);
+                grad.addColorStop(0, `rgba(255, 224, 140, ${glowAlpha})`);
+                grad.addColorStop(1, 'rgba(255, 224, 140, 0)');
+                skyCtx.beginPath();
+                skyCtx.arc(f.x, f.y, f.r * 5, 0, Math.PI * 2);
+                skyCtx.fillStyle = grad;
+                skyCtx.fill();
+            }
+
+            requestAnimationFrame(animateSky);
+        }
+
+        window.addEventListener('resize', resizeSky);
+
+        /* =========================================================
+           2. CONTADOR DE TIEMPO JUNTOS (DESDE JULIO 2026)
+        ========================================================= */
+        const relationStart = new Date('2026-07-01T00:00:00').getTime();
+
+        function updateClocks() {
+            const now = Date.now();
+            const diffRel = Math.max(0, now - relationStart);
+            document.getElementById('rel-days').textContent = String(Math.floor(diffRel / 86400000)).padStart(2, '0');
+            document.getElementById('rel-hours').textContent = String(Math.floor((diffRel / 3600000) % 24)).padStart(2, '0');
+            document.getElementById('rel-minutes').textContent = String(Math.floor((diffRel / 60000) % 60)).padStart(2, '0');
+            document.getElementById('rel-seconds').textContent = String(Math.floor((diffRel / 1000) % 60)).padStart(2, '0');
+        }
+        setInterval(updateClocks, 1000);
+
+        /* =========================================================
+           3. FRASQUITO DE RECUERDOS / FRASES (LocalStorage)
+        ========================================================= */
+        const defaultQuotes = [
+            { id: 'q1', text: 'Eres suficiente, valiosa y mereces todo lo bonito que este mundo tiene para ofrecer.' },
+            { id: 'q2', text: 'Nunca dudes de la luz tan hermosa que tienes; llegaste en enero y cambiaste mi 2026.' },
+            { id: 'q3', text: 'En los días grises, recuerda que siempre tienes mi mano para sostenerte fuerte.' },
+            { id: 'q4', text: 'Tu sonrisa es mi lugar favorito y el motivo por el que agradezco cada día.' },
+            { id: 'q5', text: 'No importa la distancia ni el tiempo: siempre estás en mi mente y en mi corazón.' },
+            { id: 'q6', text: 'Estoy inmensamente orgulloso de ti, de quien eres y de todo lo que vas a lograr en 2027.' }
+        ];
+
+        function getQuotes() {
+            try {
+                const raw = localStorage.getItem('lucesita_quotes_v1');
+                return raw ? JSON.parse(raw) : defaultQuotes;
+            } catch {
+                return defaultQuotes;
+            }
+        }
+
+        function saveQuotes(list) {
+            localStorage.setItem('lucesita_quotes_v1', JSON.stringify(list));
+        }
+
+        let lastQuoteId = null;
+
+        function renderJarSlips() {
+            const jarBody = document.getElementById('jar-body');
+            const jarCount = document.getElementById('jar-count');
+            const quotes = getQuotes();
+            jarCount.textContent = quotes.length;
+
+            jarBody.querySelectorAll('.paper-slip').forEach(el => el.remove());
+
+            const colors = [
+                'linear-gradient(135deg, #ffe8a3, #f6c96e)',
+                'linear-gradient(135deg, #ffd4e0, #f4a4b8)',
+                'linear-gradient(135deg, #fff6e5, #f2d9b6)',
+                'linear-gradient(135deg, #ffe0b5, #f2b480)'
+            ];
+
+            const visibleCount = Math.min(Math.max(quotes.length, 4), 22);
+            for (let i = 0; i < visibleCount; i++) {
+                const slip = document.createElement('div');
+                slip.className = 'paper-slip';
+                const row = Math.floor(i / 4);
+                const col = i % 4;
+                const bottom = 10 + row * 20 + Math.random() * 8;
+                const left = 18 + col * 36 + Math.random() * 14;
+                const rot = Math.floor(Math.random() * 50 - 25);
+
+                slip.style.background = colors[i % colors.length];
+                slip.style.bottom = `${Math.min(bottom, 130)}px`;
+                slip.style.left = `${Math.min(left, 142)}px`;
+                slip.style.setProperty('--rot', `${rot}deg`);
+                slip.style.animationDelay = `${(i * 0.23).toFixed(2)}s`;
+                jarBody.appendChild(slip);
+            }
+        }
+
+        function renderQuotesDrawer() {
+            const drawer = document.getElementById('quotes-list-drawer');
+            const quotes = getQuotes();
+            drawer.innerHTML = '';
+
+            if (quotes.length === 0) {
+                drawer.innerHTML = `<p class="text-xs text-center text-rose-100/60 py-3">El frasquito está vacío. ¡Agrega una frase bonita!</p>`;
+                return;
+            }
+
+            quotes.forEach((q) => {
+                const row = document.createElement('div');
+                row.className = 'glass rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-left';
+                row.innerHTML = `
+                    <p class="text-xs sm:text-sm text-rose-50/95 leading-snug">“${q.text}”</p>
+                    <button type="button" class="delete-quote shrink-0 text-rose-300/70 hover:text-rose-200 transition px-2 py-1 rounded text-xs cursor-pointer" title="Eliminar frase">✕</button>
+                `;
+                row.querySelector('.delete-quote').addEventListener('click', () => {
+                    const updated = getQuotes().filter(item => item.id !== q.id);
+                    saveQuotes(updated);
+                    renderQuotes();
+                    showToast('Papelito eliminado del frasquito');
+                });
+                drawer.appendChild(row);
+            });
+        }
+
+        function renderQuotes() {
+            renderJarSlips();
+            renderQuotesDrawer();
+        }
+
+        function drawRandomNote() {
+            const quotes = getQuotes();
+            if (quotes.length === 0) {
+                showToast('Agrega primero una frase al frasquito 💛', 'error');
+                return;
+            }
+
+            const jar = document.getElementById('jar-trigger');
+            jar.classList.remove('shaking');
+            void jar.offsetWidth;
+            jar.classList.add('shaking');
+
+            let pool = quotes.length > 1 ? quotes.filter(q => q.id !== lastQuoteId) : quotes;
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
+            lastQuoteId = chosen.id;
+
+            setTimeout(() => {
+                document.getElementById('drawn-note-placeholder').classList.add('hidden');
+                const noteCard = document.getElementById('drawn-note-card');
+                noteCard.classList.remove('hidden');
+                noteCard.style.animation = 'none';
+                void noteCard.offsetWidth;
+                noteCard.style.animation = '';
+                document.getElementById('drawn-note-text').textContent = `“${chosen.text}”`;
+                document.getElementById('drawn-note-badge').textContent = `Nota #${quotes.findIndex(q => q.id === chosen.id) + 1}`;
+                launchHeartRain(10);
+            }, 350);
+        }
+
+        document.getElementById('jar-trigger').addEventListener('click', drawRandomNote);
+        document.getElementById('jar-trigger').addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drawRandomNote(); }
+        });
+        document.getElementById('draw-note-btn').addEventListener('click', drawRandomNote);
+
+        document.getElementById('toggle-quotes-list').addEventListener('click', () => {
+            const drawer = document.getElementById('quotes-list-drawer');
+            const isHidden = drawer.classList.toggle('hidden');
+            document.getElementById('toggle-quotes-list').textContent = isHidden
+                ? 'Ver todas las frases guardadas'
+                : 'Ocultar lista de frases';
+        });
+
+        document.getElementById('add-quote-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('new-quote-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const list = getQuotes();
+            list.unshift({ id: 'q_' + Date.now(), text });
+            saveQuotes(list);
+            input.value = '';
+            renderQuotes();
+            showToast('¡Papelito guardado en el frasquito! ✨');
+        });
+
+        /* =========================================================
+           4. CARTA INTERACTIVA (SOBRE + MÁQUINA DE ESCRIBIR)
+        ========================================================= */
+        const letterText = `Mi querida Lucesita,
+
+Hoy que despedimos este 2026 y abrimos las puertas al 2027, quiero que sepas que tú fuiste el regalo más hermoso de todo mi año. Quién diría que aquel enero en el que nos conocimos como amigos terminaría convirtiéndose en el inicio de la historia que más feliz me hace.
+
+Desde que empezamos a salir en julio, cada mensaje, cada risa y cada abrazo contigo se volvieron mi lugar seguro. Ver tu sonrisa iluminarlo todo —y celebrar juntos tu cumpleaños en septiembre— me confirmó lo afortunado que soy de tenerte en mi vida.
+
+Para este 2027 te prometo seguir eligiéndote cada día, cuidarte, escucharte, celebrar tus logros y abrazarte fuerte en los días difíciles. Que este nuevo año nos encuentre más unidos, cumpliendo sueños y llenando esta galería de nuevos recuerdos.
+
+Gracias por existir, Luz Cabrera. Te amo muchísimo.`;
+
+        let typeIdx = 0;
+        let typeTimer = null;
+        let letterDone = false;
+        const letterBody = document.getElementById('letter-body');
+        const letterSign = document.getElementById('letter-sign');
+        const skipLetterBtn = document.getElementById('skip-letter-btn');
+
+        function runTypewriter() {
+            if (typeIdx < letterText.length) {
+                const ch = letterText.charAt(typeIdx);
+                letterBody.textContent += ch;
+                typeIdx++;
+                typeTimer = setTimeout(runTypewriter, ch === '\n' ? 160 : 24);
+            } else {
+                completeLetter();
+            }
+        }
+
+        function completeLetter() {
+            if (letterDone) return;
+            letterDone = true;
+            clearTimeout(typeTimer);
+            letterBody.textContent = letterText;
+            letterBody.classList.remove('typewriter-cursor');
+            letterSign.classList.remove('opacity-0');
+            skipLetterBtn.style.display = 'none';
+        }
+
+        skipLetterBtn.addEventListener('click', completeLetter);
+
+        let envelopeOpened = false;
+        const envelopeTrigger = document.getElementById('envelope-trigger');
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            envelopeTrigger.classList.add('opened');
+            document.getElementById('envelope-hint').textContent = 'Abriendo tu carta... ✨';
+            launchHeartRain(22);
+            setTimeout(() => {
+                document.getElementById('envelope-stage').classList.add('hidden');
+                document.getElementById('letter-card').classList.remove('hidden');
+                runTypewriter();
+            }, 1250);
+        }
+        envelopeTrigger.addEventListener('click', openEnvelope);
+        envelopeTrigger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openEnvelope(); }
+        });
+
+        /* =========================================================
+           5. GALERÍA DE "NUESTRAS FOTOS" (IndexedDB)
+        ========================================================= */
+        const photoFileInput = document.getElementById('photo-file-input');
+        photoFileInput.addEventListener('change', () => {
+            const label = document.getElementById('photo-file-label');
+            label.textContent = photoFileInput.files[0] ? `✓ ${photoFileInput.files[0].name}` : '📷 Elegir foto';
+        });
+
+        document.getElementById('upload-photo-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = photoFileInput.files[0];
+            if (!file) {
+                showToast('Selecciona una foto primero 📷', 'error');
+                return;
+            }
+            const caption = document.getElementById('photo-caption-input').value.trim() || 'Un momento especial juntos';
+            const date = document.getElementById('photo-date-input').value || '2026';
+
+            const reader = new FileReader();
+            reader.onload = async () => {
+                try {
+                    await dbPut('photos', { dataUrl: reader.result, caption, date, createdAt: Date.now() });
+                    e.target.reset();
+                    document.getElementById('photo-file-label').textContent = '📷 Elegir foto';
+                    await renderPhotos();
+                    showToast('¡Foto guardada en nuestra galería! 📸');
+                } catch {
+                    showToast('No se pudo guardar la foto', 'error');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function renderPhotos() {
+            const grid = document.getElementById('photos-grid');
+            const photos = await dbGetAll('photos');
+            grid.innerHTML = '';
+
+            if (photos.length === 0) {
+                const placeholders = [
+                    { title: 'Enero 2026', desc: 'El mes en que nos conocimos y comenzó nuestra historia.', icon: '🌙' },
+                    { title: 'Julio 2026', desc: 'Cuando empezamos a salir y todo se volvió más bonito.', icon: '💖' },
+                    { title: '16 de Septiembre', desc: 'Celebrando tu cumpleaños y tu luz hermosa.', icon: '🎂' }
+                ];
+                placeholders.forEach(p => {
+                    const el = document.createElement('div');
+                    el.className = 'glass rounded-2xl overflow-hidden flex flex-col';
+                    el.innerHTML = `
+                        <div class="h-44 bg-gradient-to-br from-rose-400/20 via-purple-500/20 to-amber-300/20 flex flex-col items-center justify-center p-4 text-center">
+                            <span class="text-4xl mb-2">${p.icon}</span>
+                            <span class="text-xs uppercase tracking-widest text-amber-200/80">Espacio para tu foto</span>
+                        </div>
+                        <div class="p-4">
+                            <p class="font-serif-title text-lg text-amber-100">${p.title}</p>
+                            <p class="text-xs sm:text-sm text-rose-100/75 mt-1">${p.desc}</p>
+                        </div>
+                    `;
+                    grid.appendChild(el);
+                });
+                return;
+            }
+
+            photos.sort((a, b) => b.createdAt - a.createdAt).forEach(photo => {
+                const card = document.createElement('div');
+                card.className = 'glass rounded-2xl overflow-hidden flex flex-col group';
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden bg-black/30">
+                        <img src="${photo.dataUrl}" alt="${photo.caption}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <button type="button" class="del-photo absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-black/55 hover:bg-rose-600 text-white text-xs flex items-center justify-center backdrop-blur-sm transition cursor-pointer" title="Eliminar foto">✕</button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                        <p class="text-sm text-rose-50 leading-snug">${photo.caption}</p>
+                        <p class="text-[11px] uppercase tracking-wider text-amber-200/75">${photo.date}</p>
+                    </div>
+                `;
+                card.querySelector('.del-photo').addEventListener('click', async () => {
+                    await dbDelete('photos', photo.id);
+                    await renderPhotos();
+                    showToast('Foto eliminada');
+                });
+                grid.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           6. "AUDIOS PARA TI" (MediaRecorder API + IndexedDB)
+        ========================================================= */
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let isRecording = false;
+        const recordBtn = document.getElementById('record-btn');
+        const recordBtnText = document.getElementById('record-btn-text');
+        const recIndicator = document.getElementById('rec-indicator');
+        const recordStatus = document.getElementById('record-status');
+
+        recordBtn.addEventListener('click', async () => {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+                    mediaRecorder.ondataavailable = (e) => {
+                        if (e.data.size > 0) audioChunks.push(e.data);
+                    };
+                    mediaRecorder.onstop = async () => {
+                        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const title = document.getElementById('audio-title-input').value.trim() || 'Nota de voz para Lucesita';
+                        const date = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
+                        await dbPut('audios', { title, date, blob, createdAt: Date.now() });
+                        document.getElementById('audio-title-input').value = '';
+                        stream.getTracks().forEach(t => t.stop());
+                        await renderAudios();
+                        showToast('¡Nota de voz guardada! 🎙️');
+                    };
+                    mediaRecorder.start();
+                    isRecording = true;
+                    recordBtnText.textContent = 'Detener y guardar';
+                    recIndicator.classList.add('rec-dot', 'bg-amber-200');
+                    recordStatus.textContent = 'Grabando tu voz... habla con el corazón 💛';
+                    recordStatus.classList.remove('hidden');
+                } catch {
+                    showToast('No se pudo acceder al micrófono. Permite el acceso o sube un archivo.', 'error');
+                }
+            } else {
+                mediaRecorder.stop();
+                isRecording = false;
+                recordBtnText.textContent = 'Grabar nota de voz';
+                recIndicator.classList.remove('rec-dot', 'bg-amber-200');
+                recordStatus.classList.add('hidden');
+            }
+        });
+
+        // Subir archivo de audio
+        document.getElementById('audio-file-input').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const title = document.getElementById('audio-title-input').value.trim() || file.name.replace(/\.[^/.]+$/, '');
+            const date = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
+            await dbPut('audios', { title, date, blob: file, createdAt: Date.now() });
+            document.getElementById('audio-title-input').value = '';
+            e.target.value = '';
+            await renderAudios();
+            showToast('Audio guardado para Lucesita 🎧');
+        });
+
+        async function renderAudios() {
+            const list = document.getElementById('audios-list');
+            const audios = await dbGetAll('audios');
+            list.innerHTML = '';
+
+            if (audios.length === 0) {
+                list.innerHTML = `
+                    <div class="md:col-span-2 glass rounded-2xl p-6 text-center text-rose-100/70 text-sm">
+                        Aún no hay notas de voz guardadas. Graba un mensajito con el micrófono o sube un audio para que Lucesita lo escuche cuando te extrañe 💛
+                    </div>
+                `;
+                return;
+            }
+
+            audios.sort((a, b) => b.createdAt - a.createdAt).forEach(item => {
+                const url = URL.createObjectURL(item.blob);
+                const card = document.createElement('div');
+                card.className = 'glass rounded-2xl p-4 sm:p-5 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 class="font-serif-title text-lg text-amber-100 leading-tight">${item.title}</h4>
+                            <p class="text-[11px] uppercase tracking-wider text-rose-200/65 mt-0.5">${item.date}</p>
+                        </div>
+                        <button type="button" class="del-audio px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-600/70 text-xs text-rose-200 hover:text-white transition cursor-pointer" title="Eliminar audio">✕</button>
+                    </div>
+                    <audio controls class="w-full h-10 rounded-lg" src="${url}"></audio>
+                `;
+                card.querySelector('.del-audio').addEventListener('click', async () => {
+                    await dbDelete('audios', item.id);
+                    await renderAudios();
+                    showToast('Audio eliminado');
+                });
+                list.appendChild(card);
+            });
+        }
+
+        /* =========================================================
+           7. BOTÓN "TE EXTRAÑO" + LLUVIA DE CORAZONES
+        ========================================================= */
+        const sweetMessages = [
+            'Yo también te extraño, cierra los ojos que te mando un abrazo gigante y un beso en la frente.',
+            'Siempre estás conmigo, Lucesita. En cada canción, en cada estrella y en cada latido.',
+            'Cuenta hasta tres y respira hondo… ese calorcito en el corazón es mi abrazo llegando hasta ti.',
+            'Gracias por existir y por ser mi persona favorita en todo este 2026 y en el 2027 que comienza.',
+            'No importa dónde estemos, mi amor por ti siempre te encuentra. Te amo muchísimo.'
+        ];
+
+        function launchHeartRain(amount = 38) {
+            const symbols = ['💖', '✨', '💛', '⭐', '💕', '🌟', '❤️'];
+            for (let i = 0; i < amount; i++) {
+                const el = document.createElement('span');
+                el.className = 'falling-heart';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                const duration = Math.random() * 2.5 + 2.4;
+                const delay = Math.random() * 0.8;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${Math.random() * 18 + 16}px`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+                el.style.setProperty('--sway', `${(Math.random() - 0.5) * 160}px`);
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), (duration + delay + 0.3) * 1000);
+            }
+        }
+
+        const missCountEl = document.getElementById('miss-count');
+        const missModal = document.getElementById('miss-modal');
+        const missMessageEl = document.getElementById('miss-message');
+
+        function loadMissCount() {
+            const count = parseInt(localStorage.getItem('lucesita_miss_count') || '0', 10);
+            missCountEl.textContent = count;
+        }
+
+        document.getElementById('miss-you-btn').addEventListener('click', () => {
+            const next = parseInt(localStorage.getItem('lucesita_miss_count') || '0', 10) + 1;
+            localStorage.setItem('lucesita_miss_count', String(next));
+            missCountEl.textContent = next;
+            missMessageEl.textContent = sweetMessages[Math.floor(Math.random() * sweetMessages.length)];
+            missModal.classList.remove('hidden');
+            missModal.classList.add('flex');
+            launchHeartRain(45);
+        });
+
+        document.getElementById('close-miss-modal').addEventListener('click', () => {
+            missModal.classList.add('hidden');
+            missModal.classList.remove('flex');
+        });
+        missModal.addEventListener('click', (e) => {
+            if (e.target === missModal) {
+                missModal.classList.add('hidden');
+                missModal.classList.remove('flex');
+            }
+        });
+
+        /* =========================================================
+           INICIALIZACIÓN GENERAL
+        ========================================================= */
+        window.onload = async function () {
+            resizeSky();
+            animateSky();
+            updateClocks();
+            renderQuotes();
+            loadMissCount();
+            try {
+                await openDB();
+                await Promise.all([renderPhotos(), renderAudios()]);
+            } catch {
+                showToast('El almacenamiento local no está disponible en este modo', 'error');
+            }
+        };
+    </script>
+</body>
+</html>
