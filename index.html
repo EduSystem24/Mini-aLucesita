@@ -262,16 +262,6 @@
             }
         }
 
-        /* Punto rojo pulsante para grabación */
-        .rec-dot {
-            animation: recPulse 1s infinite ease-in-out;
-        }
-
-        @keyframes recPulse {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.4; transform: scale(0.85); }
-        }
-
         /* Ocultar scrollbar en pestañas móviles */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -548,16 +538,8 @@
                     </div>
                 </div>
 
-                <!-- Formulario para agregar nuevas frases al frasquito -->
+                <!-- Historial / Lista desplegable de todas las frases -->
                 <div class="mt-8 pt-6 border-t border-white/10 space-y-4">
-                    <form id="add-quote-form" class="flex flex-col sm:flex-row gap-3">
-                        <input id="new-quote-input" type="text" maxlength="180" placeholder="Escribe una nueva frase para guardar en el frasquito..." class="flex-1 px-4 py-2.5 rounded-xl bg-black/25 border border-amber-200/25 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200" required>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-rose-300 text-rose-950 font-semibold text-sm hover:scale-[1.02] active:scale-95 transition cursor-pointer shrink-0">
-                            Guardar en el frasquito
-                        </button>
-                    </form>
-
-                    <!-- Historial / Lista desplegable de todas las frases -->
                     <div class="text-center">
                         <button id="toggle-quotes-list" type="button" class="text-xs sm:text-sm text-amber-200/85 hover:text-amber-100 underline underline-offset-4 transition cursor-pointer">
                             Ver todas las frases guardadas
@@ -655,7 +637,7 @@
         </section>
 
         <!-- =========================================================
-             6. SECCIÓN "AUDIOS PARA TI" (MediaRecorder + IndexedDB)
+             6. SECCIÓN "AUDIOS PARA TI" (Solo subida de archivos + IndexedDB)
         ========================================================= -->
         <section id="sec-audios" class="mb-12 scroll-mt-24">
             <div class="text-center mb-8">
@@ -663,22 +645,15 @@
                 <h2 class="font-serif-title text-3xl sm:text-4xl text-white">Audios para ti</h2>
             </div>
 
-            <!-- Panel de grabación o subida -->
-            <div class="glass rounded-3xl p-5 sm:p-6 mb-8 max-w-3xl mx-auto space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input id="audio-title-input" type="text" placeholder="Título (ej: Para cuando me extrañes)" class="px-4 py-2.5 rounded-xl bg-black/25 border border-amber-200/25 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200">
-                    <div class="flex gap-2">
-                        <button id="record-btn" type="button" class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/80 hover:bg-rose-500 text-white font-semibold text-sm transition cursor-pointer">
-                            <span id="rec-indicator" class="w-2.5 h-2.5 rounded-full bg-white"></span>
-                            <span id="record-btn-text">Grabar nota de voz</span>
-                        </button>
-                        <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-amber-200/25 text-sm text-amber-100 cursor-pointer transition flex items-center justify-center" title="Subir archivo de audio">
-                            ⬆️ Audio
-                            <input id="audio-file-input" type="file" accept="audio/*" class="hidden">
-                        </label>
-                    </div>
+            <!-- Panel de subida de audio -->
+            <div class="glass rounded-3xl p-5 sm:p-6 mb-8 max-w-3xl mx-auto">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <input id="audio-title-input" type="text" placeholder="Título (ej: Para cuando me extrañes)" class="sm:col-span-7 px-4 py-2.5 rounded-xl bg-black/25 border border-amber-200/25 text-sm text-white placeholder-rose-200/45 focus:outline-none focus:border-amber-200">
+                    <label class="sm:col-span-5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-rose-300 text-rose-950 font-semibold text-sm hover:scale-[1.02] active:scale-95 transition cursor-pointer flex items-center justify-center gap-2" title="Subir archivo de audio">
+                        ⬆️ Subir archivo de audio
+                        <input id="audio-file-input" type="file" accept="audio/*" class="hidden">
+                    </label>
                 </div>
-                <p id="record-status" class="text-xs text-rose-200/75 text-center hidden"></p>
             </div>
 
             <!-- Lista de audios guardados -->
@@ -880,7 +855,7 @@
         setInterval(updateClocks, 1000);
 
         /* =========================================================
-           3. FRASQUITO DE RECUERDOS / FRASES (LocalStorage)
+           3. FRASQUITO DE RECUERDOS / FRASES (Solo lectura)
         ========================================================= */
         const defaultQuotes = [
             { id: 'q1', text: 'Nunca dejes de Brillar.' },
@@ -888,20 +863,11 @@
             { id: 'q3', text: 'Recuerda que eres una mujer fuerte, valiente y que estoy orgulloso de ti.' },
             { id: 'q4', text: 'Recuerda que tu brillo es la felicidad de cada uno de nosotros.' },
             { id: 'q5', text: 'No importa la distancia, yo te amo cada dia, te extraño todos los dias y te espero toda la vida.' },
-            { id: 'q6', text: 'Recuerda que DIOS te ama y el tiene un proposito para ti en este dia'}
+            { id: 'q6', text: 'Recuerda que DIOS te ama y el tiene un proposito para ti en este dia' }
         ];
 
         function getQuotes() {
-            try {
-                const raw = localStorage.getItem('lucesita_quotes_v1');
-                return raw ? JSON.parse(raw) : defaultQuotes;
-            } catch {
-                return defaultQuotes;
-            }
-        }
-
-        function saveQuotes(list) {
-            localStorage.setItem('lucesita_quotes_v1', JSON.stringify(list));
+            return defaultQuotes;
         }
 
         let lastQuoteId = null;
@@ -945,24 +911,12 @@
             const quotes = getQuotes();
             drawer.innerHTML = '';
 
-            if (quotes.length === 0) {
-                drawer.innerHTML = `<p class="text-xs text-center text-rose-100/60 py-3">El frasquito está vacío. ¡Agrega una frase bonita!</p>`;
-                return;
-            }
-
             quotes.forEach((q) => {
                 const row = document.createElement('div');
-                row.className = 'glass rounded-xl px-4 py-2.5 flex items-center justify-between gap-3 text-left';
+                row.className = 'glass rounded-xl px-4 py-2.5 flex items-center text-left';
                 row.innerHTML = `
                     <p class="text-xs sm:text-sm text-rose-50/95 leading-snug">“${q.text}”</p>
-                    <button type="button" class="delete-quote shrink-0 text-rose-300/70 hover:text-rose-200 transition px-2 py-1 rounded text-xs cursor-pointer" title="Eliminar frase">✕</button>
                 `;
-                row.querySelector('.delete-quote').addEventListener('click', () => {
-                    const updated = getQuotes().filter(item => item.id !== q.id);
-                    saveQuotes(updated);
-                    renderQuotes();
-                    showToast('Papelito eliminado del frasquito');
-                });
                 drawer.appendChild(row);
             });
         }
@@ -974,10 +928,7 @@
 
         function drawRandomNote() {
             const quotes = getQuotes();
-            if (quotes.length === 0) {
-                showToast('Agrega primero una frase al frasquito 💛', 'error');
-                return;
-            }
+            if (quotes.length === 0) return;
 
             const jar = document.getElementById('jar-trigger');
             jar.classList.remove('shaking');
@@ -1013,19 +964,6 @@
             document.getElementById('toggle-quotes-list').textContent = isHidden
                 ? 'Ver todas las frases guardadas'
                 : 'Ocultar lista de frases';
-        });
-
-        document.getElementById('add-quote-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const input = document.getElementById('new-quote-input');
-            const text = input.value.trim();
-            if (!text) return;
-            const list = getQuotes();
-            list.unshift({ id: 'q_' + Date.now(), text });
-            saveQuotes(list);
-            input.value = '';
-            renderQuotes();
-            showToast('¡Papelito guardado en el frasquito! ✨');
         });
 
         /* =========================================================
@@ -1207,54 +1145,8 @@ Con cariño tu príncipe azul`;
         }
 
         /* =========================================================
-           6. "AUDIOS PARA TI" (MediaRecorder API + IndexedDB)
+           6. "AUDIOS PARA TI" (Solo subida de archivos + IndexedDB)
         ========================================================= */
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let isRecording = false;
-        const recordBtn = document.getElementById('record-btn');
-        const recordBtnText = document.getElementById('record-btn-text');
-        const recIndicator = document.getElementById('rec-indicator');
-        const recordStatus = document.getElementById('record-status');
-
-        recordBtn.addEventListener('click', async () => {
-            if (!isRecording) {
-                try {
-                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                    mediaRecorder = new MediaRecorder(stream);
-                    audioChunks = [];
-                    mediaRecorder.ondataavailable = (e) => {
-                        if (e.data.size > 0) audioChunks.push(e.data);
-                    };
-                    mediaRecorder.onstop = async () => {
-                        const blob = new Blob(audioChunks, { type: 'audio/webm' });
-                        const title = document.getElementById('audio-title-input').value.trim() || 'Nota de voz para Lucesita';
-                        const date = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: 'short', year: 'numeric' });
-                        await dbPut('audios', { title, date, blob, createdAt: Date.now() });
-                        document.getElementById('audio-title-input').value = '';
-                        stream.getTracks().forEach(t => t.stop());
-                        await renderAudios();
-                        showToast('¡Nota de voz guardada! 🎙️');
-                    };
-                    mediaRecorder.start();
-                    isRecording = true;
-                    recordBtnText.textContent = 'Detener y guardar';
-                    recIndicator.classList.add('rec-dot', 'bg-amber-200');
-                    recordStatus.textContent = 'Grabando tu voz... habla con el corazón 💛';
-                    recordStatus.classList.remove('hidden');
-                } catch {
-                    showToast('No se pudo acceder al micrófono. Permite el acceso o sube un archivo.', 'error');
-                }
-            } else {
-                mediaRecorder.stop();
-                isRecording = false;
-                recordBtnText.textContent = 'Grabar nota de voz';
-                recIndicator.classList.remove('rec-dot', 'bg-amber-200');
-                recordStatus.classList.add('hidden');
-            }
-        });
-
-        // Subir archivo de audio
         document.getElementById('audio-file-input').addEventListener('change', async (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -1275,7 +1167,7 @@ Con cariño tu príncipe azul`;
             if (audios.length === 0) {
                 list.innerHTML = `
                     <div class="md:col-span-2 glass rounded-2xl p-6 text-center text-rose-100/70 text-sm">
-                        Aún no hay audios guardados. ¡Graba o sube tu primera nota de voz para Lucesita!
+                        Aún no hay audios guardados. ¡Sube tu primer archivo de audio para Lucesita!
                     </div>
                 `;
                 return;
